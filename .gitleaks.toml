@@ -1,0 +1,27 @@
+# Gitleaks configuration for AgencyFlow.
+# Extends the default rule set and ignores generated/vendor paths and known
+# non-secret test fixtures so scanning stays focused on real leaks.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Repository paths and placeholder values that are not secrets."
+paths = [
+    '''^vendor/''',
+    '''^node_modules/''',
+    '''^public/build/''',
+    '''^storage/''',
+    '''\.env\.example$''',
+    '''\.env\.production\.example$''',
+    '''\.env\.staging\.example$''',
+    '''^database/security/''',
+]
+regexes = [
+    '''__APP_USER__''',
+    '''__APP_HOST__''',
+    '''__DB_NAME__''',
+    '''__STRONG_PASSWORD__''',
+    '''__MIGRATION_USER__''',
+    '''ci_secret''',
+]
